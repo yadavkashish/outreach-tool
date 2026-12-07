@@ -64,6 +64,10 @@ Without Google Cloud credentials, set `DEMO_MODE=1` and select **Use the local d
 
 ## Data, ranking, and generation
 
+### Startup shortlist
+
+The **Startups** tab is a static, client-side research shortlist. It contains 15 selected companies, their city, product summary, YC source link, and a first-person fit note connected to the project owner's Buddy voice assistant, RAG chatbot, Amora payments, Shopify apps, or Relay experience. It supports text search and a city filter, is deliberately separate from People and all email flows, and does not assert that any company is hiring. The directory source is [YC's India company directory](https://www.ycombinator.com/companies/location/india); Cashfree uses its [dedicated YC profile](https://www.ycombinator.com/companies/cashfree-payments).
+
 Relay seeds a clearly labeled fictional directory. Users can add private contacts or import CSV rows (`name`, `role`, `company`, `location`, `email`, `education`, `facts`); imports preview validation first and deduplicate by user/name/company.
 
 Ranking gives most weight to confirmed user facts that overlap a prospect’s supplied factual tags. A smaller role-fit score is shown as a **role match**, not a claimed shared background. User-owned contacts, drafts, shortlists, delivery records, notes, and sessions are scoped by user ID. Résumé bytes are never persisted: PDF/TXT text is extracted in memory, and only user-confirmed facts are saved. Selecting a résumé attachment records its filename only; Relay does not retain the raw file.

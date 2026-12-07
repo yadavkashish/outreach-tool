@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { api } from './api';
 import { EmailComposer, Home, Login, OutreachTracker, ProspectDetail, ProspectList, Shell } from './components';
 import { Onboarding } from './workspace';
+import { StartupShortlist } from './startups';
 import './style.css';
 
 function StartupState({ state, error, retry }) {
@@ -32,6 +33,7 @@ function App() {
   const content = page === 'home' ? <Home setPage={setPage} outreach={outreach} />
     : page === 'onboarding' ? <Onboarding profile={profile} setProfile={setProfile} notify={notify} />
       : page === 'people' ? <ProspectList open={openPerson} profile={profile} />
+        : page === 'startups' ? <StartupShortlist />
         : page === 'detail' ? <ProspectDetail person={selected} back={() => setPage('people')} compose={person => { setSelected(person); setPage('compose'); }} />
           : page === 'compose' ? <EmailComposer person={selected} back={() => setPage('detail')} done={target => setPage(target || 'outreach')} notify={notify} />
             : <OutreachTracker open={openDraft} notify={notify} refresh={page} />;

@@ -28,7 +28,7 @@ export function Login({ setUser }) {
 }
 
 export function Shell({ user, page, setPage, logout, children }) {
-  const nav = [['home', 'Overview', '01'], ['onboarding', 'Profile', '02'], ['people', 'People', '03'], ['outreach', 'Outreach', '04']];
+  const nav = [['home', 'Overview', '01'], ['onboarding', 'Profile', '02'], ['people', 'People', '03'], ['startups', 'Startups', '04'], ['outreach', 'Outreach', '05']];
   return <div className="shell"><aside className="sidebar"><div className="brand"><b>R</b>Relay</div><div className="workflow-label">YOUR WORKFLOW</div><nav>{nav.map(([id, label, number]) => <button key={id} className={page === id ? 'active' : ''} onClick={() => setPage(id)}><span>{number}</span>{label}</button>)}</nav><div className="sidebar-note"><strong>Practice workspace</strong><span>Fictional people. Test-only delivery.</span></div></aside><main className="app-main"><header className="topbar"><div className="topbar-context">Profile → Prospects → Draft → Outreach</div><div className="account"><span className="avatar">{user.name.split(' ').map(x => x[0]).join('').slice(0, 2)}</span><button className="quiet-button" onClick={logout}>Sign out</button></div></header>{children}</main></div>;
 }
 
