@@ -15,6 +15,7 @@ COPY server ./server
 COPY migrations ./migrations
 COPY scripts ./scripts
 COPY --from=build /app/dist ./dist
+RUN test -f /app/dist/index.html
 USER node
 EXPOSE 3001
 CMD ["node", "server/index.js"]
